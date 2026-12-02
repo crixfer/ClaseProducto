@@ -1,6 +1,6 @@
 ﻿// PRODUCTO 1.0
 namespace ClaseProducto
-
+{
     class Program
     {
         static void Main(string[] args)
