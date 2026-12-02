@@ -1,6 +1,4 @@
-﻿
-using System.Text.RegularExpressions;
-
+﻿// PRODUCTO 1.0
 namespace ClaseProducto
 
     class Program
@@ -39,7 +37,7 @@ namespace ClaseProducto
                 switch (opcion)
                 {
                     case 1:
-                        Console.Clear();
+                        Producto nuevoProducto = new Producto("", "", 0m, 0); // objeto plantilla
                         Console.WriteLine("--- REGISTRAR PRODUCTO ---");
                         Console.WriteLine();
 
@@ -94,29 +92,7 @@ namespace ClaseProducto
                         // Aquí pides el código, el nuevo precio y lo actualizar
                         Console.WriteLine("Ingrese el codigo del producto para actualizar su precio");
                         Console.Write("Codigo: ");
-                        string codigoPrecio = Console.ReadLine()!;
-                        Console.WriteLine();
-
-                        Inventario.BuscarPorCodigo(codigoPrecio); // metodo buscar codigo
-
-                        Console.WriteLine("Actualice el precio del producto");
-                        Console.Write("Nuevo Precio: ");
-                        
-                        decimal nuevoPrecio = decimal.Parse(Console.ReadLine()!);
-
-                        if (nuevoPrecio < 0)
-                        {
-                            throw new ArgumentOutOfRangeException(nameof(nuevoPrecio), "El precio agregado debe ser mayor a cero!");
-                        }
-                        else
-                        {
-                            Console.WriteLine("El precio ha sido actualizado correctamente");
-                            Console.WriteLine($"----- DETALLE DE ACTUALIZACIÓN -----\n");
-                            Console.WriteLine($"Precio anterior: {nuevoProducto.Nombre} - RD${nuevoProducto.Precio:N2}\n");
-                            nuevoProducto.Precio = nuevoPrecio; // actualiza a nuevo precio
-                            Console.WriteLine($"Precio actualizado: {nuevoProducto.Nombre} - RD${nuevoProducto.Precio:N2}");
-
-                        }
+                       
 
                         break;
 
