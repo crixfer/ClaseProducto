@@ -28,3 +28,20 @@ C:/Users/comma/OneDrive/Documents/CODING/Bootcamp C#/Producto/ClaseProducto/obj/
 /Users/chris/Documents/Documents - Chris/CODE/C#/ClaseProducto/bin/Debug/net10.0/ClaseProducto.pdb
 /Users/chris/Documents/Documents - Chris/CODE/C#/ClaseProducto/obj/Debug/net10.0/ClaseProducto.genruntimeconfig.cache
 /Users/chris/Documents/Documents - Chris/CODE/C#/ClaseProducto/obj/Debug/net10.0/ref/ClaseProducto.dll
+/home/crixfer/Projects/C#/ClaseProducto/bin/Debug/net10.0/ClaseProducto
+/home/crixfer/Projects/C#/ClaseProducto/bin/Debug/net10.0/ClaseProducto.deps.json
+/home/crixfer/Projects/C#/ClaseProducto/bin/Debug/net10.0/ClaseProducto.runtimeconfig.json
+/home/crixfer/Projects/C#/ClaseProducto/bin/Debug/net10.0/ClaseProducto.runtimeconfig.dev.json
+/home/crixfer/Projects/C#/ClaseProducto/bin/Debug/net10.0/ClaseProducto.dll
+/home/crixfer/Projects/C#/ClaseProducto/bin/Debug/net10.0/ClaseProducto.pdb
+/home/crixfer/Projects/C#/ClaseProducto/obj/Debug/net10.0/ClaseProducto.GeneratedMSBuildEditorConfig.editorconfig
+/home/crixfer/Projects/C#/ClaseProducto/obj/Debug/net10.0/ClaseProducto.AssemblyInfoInputs.cache
+/home/crixfer/Projects/C#/ClaseProducto/obj/Debug/net10.0/ClaseProducto.AssemblyInfo.cs
+/home/crixfer/Projects/C#/ClaseProducto/obj/Debug/net10.0/ClaseProducto.csproj.CoreCompileInputs.cache
+/home/crixfer/Projects/C#/ClaseProducto/obj/Debug/net10.0/ClaseProducto.sourcelink.json
+/home/crixfer/Projects/C#/ClaseProducto/obj/Debug/net10.0/ClaseProducto.dll
+/home/crixfer/Projects/C#/ClaseProducto/obj/Debug/net10.0/refint/ClaseProducto.dll
+/home/crixfer/Projects/C#/ClaseProducto/obj/Debug/net10.0/ClaseProducto.pdb
+/home/crixfer/Projects/C#/ClaseProducto/obj/Debug/net10.0/ClaseProducto.genruntimeconfig.cache
+/home/crixfer/Projects/C#/ClaseProducto/obj/Debug/net10.0/ref/ClaseProducto.dll
+/home/crixfer/Projects/C#/ClaseProducto/obj/Debug/net10.0/ClasePro.BB5825EB.Up2Date

@@ -39,24 +39,24 @@ namespace ClaseProducto
 
         public static decimal ValidarPrecio()
         {
-            decimal valor;
+        decimal valor;
 
-            while (true)
+        while (true)
+        {
+
+            if (!decimal.TryParse(Console.ReadLine(), out valor) || valor <= 0)
             {
-
-                if (!decimal.TryParse(Console.ReadLine(), out valor) || valor <= 0)
-                {
-                    Console.WriteLine("El valor agregado no es válido, asegúrese de evitar letras y símbolos!");
-                }
-                else
-                {
-                    Console.WriteLine("El precio ha sido actualizado.")
-                    break;
-                }
-                Console.Write("Precio: ");
+                Console.WriteLine("El valor agregado no es válido, asegúrese de evitar letras y símbolos!");
+            }
+            else
+            {
+                break;
             }
 
-            return valor;
+            Console.Write("Precio del producto: ");
+        }
+
+        return valor;
         }
         // VALIDACION DE CANTIDAD........................................................................
 
@@ -75,7 +75,8 @@ namespace ClaseProducto
             {
                 break;
             }
-            Console.Write("Cantidad: ");
+
+            Console.Write("Cantidad del producto: ");
         }
 
         return valor;
@@ -84,7 +85,7 @@ namespace ClaseProducto
         // METODO ACTUALIZAR CODIGO...................................................................
         public void ActualizarCodigo(string nuevoCodigo)
         {
-                Codigo = nuevoCodigo;
+            Codigo = nuevoCodigo;
         }
 
         // METODO ACTUALIZAR PRECIOS..................................................................
@@ -95,7 +96,7 @@ namespace ClaseProducto
             if (nuevoPrecio <= 0)
                 throw new ArgumentOutOfRangeException(nameof(nuevoPrecio));
 
-                Precio = nuevoPrecio;
+            Precio = nuevoPrecio;
         }
         // METODO ACTUALIZAR CANTIDAD.................................................................
 
@@ -105,7 +106,7 @@ namespace ClaseProducto
             if (nuevaCantidad < 0)
                 throw new ArgumentOutOfRangeException(nameof(nuevaCantidad));
 
-                Cantidad = nuevaCantidad;
+            Cantidad = nuevaCantidad;
         }
 
         // METODO AGREGAR EXISTENCIA..................................................................

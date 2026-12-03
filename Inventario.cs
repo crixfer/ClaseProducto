@@ -18,10 +18,11 @@ public class Inventario
         if (!inventario.Any(p => p.Codigo == producto.Codigo))
         {
             inventario.Add(producto);
-            
+            Console.WriteLine("\nProducto agregado satisfactoriamente");
             return "Producto agregado satisfactoriamente!";
         }
         else
+            Console.WriteLine("\nEl código ingresado ya existe.");
             return "El código ingresado ya existe.";
     }
 
@@ -37,7 +38,6 @@ public class Inventario
                 Console.WriteLine($"Producto: P{item.Codigo} - {item.Nombre} - $RD{item.Precio} - Cantidad: {item.Cantidad}") ;
                 return item;
             }
-
         };
 
             Console.WriteLine("El producto que busca no existe.");
@@ -49,7 +49,6 @@ public class Inventario
 
     public static void ListarProductos()
     {
-        Console.WriteLine("===== LISTA DE INVENTARIO =====");
         int orden = 1;
 
         if (inventario.Count == 0) // valida existencia de indices en lista
@@ -68,9 +67,6 @@ public class Inventario
 
         Console.WriteLine("Producto(s) enlistado(s) actualmente.");
     }
-
-   
-
 };
 
 
