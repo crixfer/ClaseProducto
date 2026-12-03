@@ -5,53 +5,11 @@ namespace ClaseProducto
 {
     class Program
     {
-        // VALIDACION DE PRECIO.......................................................................
-
-        public static decimal ValidarPrecio()
-        {
-            decimal precio;
-
-            while (true)
-            {
-                if (!decimal.TryParse(Console.ReadLine(), out precio) || precio <= 0)
-                {
-                    Console.WriteLine("El valor agregado no es válido, asegúrese de evitar letras y símbolos!");
-                }
-                else
-                {
-                    break;
-                }
-            }
-
-            return precio;
-        }
-
-        // VALIDACION DE CANTIDAD........................................................................
-
-        public static int ValidarCantidad()
-        {
-            int cantidad;
-
-            while (true)
-            {
-                if (!int.TryParse(Console.ReadLine(), out cantidad) || cantidad <= 0)
-                {
-                    Console.WriteLine("El valor agregado no es válido, asegúrese de evitar letras y símbolos!");
-                }
-                else
-                {
-                    break;
-                }
-            }
-
-            return cantidad;
-        }
-
         static void Main(string[] args)
         {
+
             int opcion;
-            Producto nuevoProducto; // objeto(instancia) de clase Producto
-            
+
             do
             {
                 Console.Clear();
@@ -75,90 +33,101 @@ namespace ClaseProducto
                 }
 
                 Console.WriteLine(); // Salto de línea estético
-                
+                Console.Clear();
                 switch (opcion)
                 {
-                    case 1:
-                        nuevoProducto = new Producto("Product Name", "000", 0.00m, 0); // objeto plantilla
+                    case 1: // OPCION 1
                         Console.WriteLine("--- REGISTRAR PRODUCTO ---");
                         Console.WriteLine();
 
-                        Console.WriteLine("Ingrese el nombre del producto que desea registrar\n");
+                        Console.WriteLine("\nIngrese el nombre del producto que desea registrar");
                         Console.Write("Nombre del producto: ");
-                        nuevoProducto.Nombre = Console.ReadLine()!;
 
-                        Console.WriteLine("Ingrese el código del producto que desea registrar\n");
+                        string nombre = Console.ReadLine()!;
+
+                        Console.WriteLine("\nIngrese el código del producto que desea registrar");
                         Console.Write("Código del producto: ");
 
-                        //considerar un while
+                        string codigo;
+
                         while (true)
                         {
-                            string nuevoCodigo = Console.ReadLine()!;
-                            
-                            if (!Regex.IsMatch(nuevoCodigo, @"^\d{3}$"))
-                            {
-                                Console.WriteLine("Código inválido, asegúrese de que el código tenga 3 dígitos!");
-                            }
-                            else
-                            {
-                                
-                                nuevoProducto.Codigo = nuevoCodigo;
+                            codigo = Console.ReadLine()!;
+
+                            if (Regex.IsMatch(codigo, @"^\d{3}$"))
                                 break;
-                            }
+                                
+                            Console.WriteLine("Código inválido, asegúrese de que el código tenga 3 dígitos!"); 
                         }
 
-                        Console.WriteLine("Ingrese el precio del producto que desea registrar\n");
+                        Console.WriteLine("\nIngrese el precio del producto que desea registrar");
                         Console.Write("Precio del producto: ");
-
-                        nuevoProducto.Precio = Producto.ValidadPrecio();
-
-                        Console.WriteLine("Ingrese la cantidad del producto que desea registrar\n");
+                        
+                        decimal precio = Producto.ValidarPrecio(); // valida mientras recibe entrada
+                        
+                        Console.WriteLine("\nIngrese la cantidad del producto que desea registrar");
                         Console.Write("Cantidad del producto: ");
 
-                        nuevoProducto.Cantidad = Producto.ValidarCantidad();
+                        int cantidad = Producto.ValidarCantidad(); // valida mientras recibe entrada
 
-                        Inventario.AgregarProducto(nuevoProducto); // metodo agregar
+                        Producto nuevoProducto = new Producto(nombre, codigo, precio, cantidad);
+
+                        Inventario.AgregarProducto(nuevoProducto); // metodo agregar producto
                         break;
 
-                    case 2:
-                        Console.Clear();
+                    case 2: // OPCION 2
+                        
                         Console.WriteLine("--- LISTA DE PRODUCTOS EN INVENTARIO---");
                         Inventario.ListarProductos();
                         break;
 
-                    case 3:
-                        Console.Clear();
+                    case 3: // OPCION 3
+                        
                         Console.WriteLine("--- BUSCAR PRODUCTO POR CÓDIGO ---");
                         Console.WriteLine();
                         Console.WriteLine("Ingrese el codigo que desea consultar");
                         Console.Write("Codigo: ");
-                        string codigoProducto = Console.ReadLine()!; 
+                        string codigoProducto = Console.ReadLine()!;
                         Console.WriteLine();
                         Inventario.BuscarPorCodigo(codigoProducto); // metodo buscar codigo
                         break;
 
-                    case 4:
-                        Console.Clear();
+                    case 4: // OPCION 4
+                        
                         Console.WriteLine("--- ACTUALIZAR PRECIO ---\n");
                         // Aquí pides el código, el nuevo precio y lo actualizar
                         Console.WriteLine("Ingrese el codigo del producto para actualizar su precio");
                         Console.Write("Codigo: ");
-                       
+                        string codigoEntrada = Console.ReadLine()!;
+
+                        Producto? productoEncontrado = Inventario.BuscarPorCodigo(codigoEntrada);
+
+                        if (productoEncontrado == null)
+                        {
+                            Console.WriteLine("No se encontró ningún producto con este código!");
+                            break;
+                        }
+
+                        Console.WriteLine($"Precio actual: {productoEncontrado.Precio}");
+                        Console.Write("Nuevo precio: ");
+                        decimal precioNuevo = Producto.ValidarPrecio(); // valida entrada
+
+                        productoEncontrado.ActualizarPrecio(precioNuevo); // actualiza el precio actual
 
                         break;
 
-                    case 5:
+                    case 5: // OPCION 5
                         Console.WriteLine("--- AGREGAR EXISTENCIAS ---");
                         // Aquí pides el código y sumas la nueva cantidad al stock
                         break;
 
-                    case 6:
+                    case 6: // OPCION 6
                         Console.WriteLine("--- CONSULTAR VALOR TOTAL ---");
                         // Aquí muestras el valor total de un producto o de todo el inventario
                         break;
 
-                    case 0:
-                        Console.WriteLine("Saliendo del sistema. ¡Hasta pronto!");
+                    case 0: // SALIDA
+                        Console.WriteLine("Saliendo del sistema... ¡Hasta pronto!");
                         break;
 
                     default:

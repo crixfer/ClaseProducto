@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System.Xml.Xsl;
 using Microsoft.VisualBasic;
 
@@ -26,19 +27,21 @@ public class Inventario
 
     // METODO BUSCAR POR CODIGO.....................................................
 
-    public static string BuscarPorCodigo(string codigo)
+    public static Producto? BuscarPorCodigo(string codigo)
     {
 
         foreach (Producto item in inventario)
         {
             if (item.Codigo == codigo.ToUpper())
             {
-                return $"Producto: {item.Codigo} - {item.Nombre} - $RD{item.Precio}";
+                Console.WriteLine($"Producto: P{item.Codigo} - {item.Nombre} - $RD{item.Precio} - Cantidad: {item.Cantidad}") ;
+                return item;
             }
 
         };
 
-            return "El producto que busca no existe.";
+            Console.WriteLine("El producto que busca no existe.");
+            return null;
     }
 
 
@@ -63,7 +66,7 @@ public class Inventario
             orden++;
         }
 
-        Console.WriteLine("Producto enlistado correctamente");
+        Console.WriteLine("Producto(s) enlistado(s) actualmente.");
     }
 
    

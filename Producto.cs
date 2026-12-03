@@ -27,8 +27,7 @@ namespace ClaseProducto
             // fin validacion constructor
 
             Nombre = nombre;
-            Codigo = codigo;
-
+            
             ActualizarCodigo(codigo);
             ActualizarPrecio(precio);
             ActualizarCantidad(cantidad);
@@ -38,8 +37,7 @@ namespace ClaseProducto
 
         // VALIDACION DE PRECIO.......................................................................
 
-    /*
-        public decimal ValidarPrecio()
+        public static decimal ValidarPrecio()
         {
             decimal valor;
 
@@ -52,15 +50,17 @@ namespace ClaseProducto
                 }
                 else
                 {
+                    Console.WriteLine("El precio ha sido actualizado.")
                     break;
                 }
+                Console.Write("Precio: ");
             }
 
             return valor;
         }
         // VALIDACION DE CANTIDAD........................................................................
 
-        public int ValidarCantidad()
+        public static int ValidarCantidad()
         {
         int valor;
 
@@ -75,11 +75,12 @@ namespace ClaseProducto
             {
                 break;
             }
+            Console.Write("Cantidad: ");
         }
 
         return valor;
         }
-    */
+    
         // METODO ACTUALIZAR CODIGO...................................................................
         public void ActualizarCodigo(string nuevoCodigo)
         {
