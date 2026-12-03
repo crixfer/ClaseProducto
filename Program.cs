@@ -1,13 +1,57 @@
 ﻿// PRODUCTO 1.0
+using System.Text.RegularExpressions;
+
 namespace ClaseProducto
 {
     class Program
     {
+        // VALIDACION DE PRECIO.......................................................................
+
+        public static decimal ValidarPrecio()
+        {
+            decimal precio;
+
+            while (true)
+            {
+                if (!decimal.TryParse(Console.ReadLine(), out precio) || precio <= 0)
+                {
+                    Console.WriteLine("El valor agregado no es válido, asegúrese de evitar letras y símbolos!");
+                }
+                else
+                {
+                    break;
+                }
+            }
+
+            return precio;
+        }
+
+        // VALIDACION DE CANTIDAD........................................................................
+
+        public static int ValidarCantidad()
+        {
+            int cantidad;
+
+            while (true)
+            {
+                if (!int.TryParse(Console.ReadLine(), out cantidad) || cantidad <= 0)
+                {
+                    Console.WriteLine("El valor agregado no es válido, asegúrese de evitar letras y símbolos!");
+                }
+                else
+                {
+                    break;
+                }
+            }
+
+            return cantidad;
+        }
+
         static void Main(string[] args)
         {
             int opcion;
-            Producto nuevoProducto = new Producto("", "", 0m, 0); // objeto(instancia) de clase Producto
-
+            Producto nuevoProducto; // objeto(instancia) de clase Producto
+            
             do
             {
                 Console.Clear();
@@ -31,13 +75,11 @@ namespace ClaseProducto
                 }
 
                 Console.WriteLine(); // Salto de línea estético
-
-                
                 
                 switch (opcion)
                 {
                     case 1:
-                        Producto nuevoProducto = new Producto("", "", 0m, 0); // objeto plantilla
+                        nuevoProducto = new Producto("Product Name", "000", 0.00m, 0); // objeto plantilla
                         Console.WriteLine("--- REGISTRAR PRODUCTO ---");
                         Console.WriteLine();
 
@@ -47,24 +89,33 @@ namespace ClaseProducto
 
                         Console.WriteLine("Ingrese el código del producto que desea registrar\n");
                         Console.Write("Código del producto: ");
-                        string nuevoCodigo = Console.ReadLine()!;
 
-                        if (Regex.IsMatch(nuevoCodigo, @"^\d{3}$"))
+                        //considerar un while
+                        while (true)
                         {
-                            nuevoProducto.Codigo = nuevoCodigo;
-                        }
-                        else
-                        {
-                            Console.WriteLine("Código inválido. Ingrese solo tres dígitos!");
+                            string nuevoCodigo = Console.ReadLine()!;
+                            
+                            if (!Regex.IsMatch(nuevoCodigo, @"^\d{3}$"))
+                            {
+                                Console.WriteLine("Código inválido, asegúrese de que el código tenga 3 dígitos!");
+                            }
+                            else
+                            {
+                                
+                                nuevoProducto.Codigo = nuevoCodigo;
+                                break;
+                            }
                         }
 
                         Console.WriteLine("Ingrese el precio del producto que desea registrar\n");
                         Console.Write("Precio del producto: ");
-                        nuevoProducto.Precio = decimal.Parse(Console.ReadLine()!);
+
+                        nuevoProducto.Precio = Producto.ValidadPrecio();
 
                         Console.WriteLine("Ingrese la cantidad del producto que desea registrar\n");
                         Console.Write("Cantidad del producto: ");
-                        nuevoProducto.Cantidad = int.Parse(Console.ReadLine()!);
+
+                        nuevoProducto.Cantidad = Producto.ValidarCantidad();
 
                         Inventario.AgregarProducto(nuevoProducto); // metodo agregar
                         break;

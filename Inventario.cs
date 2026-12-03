@@ -1,4 +1,5 @@
 using System.Xml.Xsl;
+using Microsoft.VisualBasic;
 
 namespace ClaseProducto;
 
@@ -39,6 +40,7 @@ public class Inventario
 
             return "El producto que busca no existe.";
     }
+
 
     // METODO LISTAR PRODUCTOS......................................................
 
