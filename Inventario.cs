@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Xml.Xsl;
 using Microsoft.VisualBasic;
@@ -18,30 +19,40 @@ public class Inventario
         if (!inventario.Any(p => p.Codigo == producto.Codigo))
         {
             inventario.Add(producto);
-            Console.WriteLine("\nProducto agregado satisfactoriamente");
+            Console.WriteLine("\nProducto agregado satisfactoriamente!");
             return "Producto agregado satisfactoriamente!";
         }
         else
-            Console.WriteLine("\nEl código ingresado ya existe.");
-            return "El código ingresado ya existe.";
+            Console.WriteLine("\nERROR: El código ingresado ya existe.");
+            return "El código ingresado ya existe!";
     }
 
     // METODO BUSCAR POR CODIGO.....................................................
 
-    public static Producto? BuscarPorCodigo(string codigo)
+    public static Producto? BuscarPorCodigo()
     {
-
-        foreach (Producto item in inventario)
+        while (true)
         {
-            if (item.Codigo == codigo.ToUpper())
-            {
-                Console.WriteLine($"Producto: P{item.Codigo} - {item.Nombre} - $RD{item.Precio} - Cantidad: {item.Cantidad}") ;
-                return item;
-            }
-        };
+            string codigoBuscado = Console.ReadLine()!;
 
-            Console.WriteLine("El producto que busca no existe.");
-            return null;
+            if (codigoBuscado != "salir")
+            {
+                foreach (Producto item in inventario)
+                {
+                    if (item.Codigo == codigoBuscado.ToUpper())
+                    {
+                        Console.WriteLine($"\nProducto: P{item.Codigo} - {item.Nombre} - $RD{item.Precio} - Cantidad: {item.Cantidad}");
+                        return item;
+                    }
+                };
+            }
+            else
+            {
+                return null;
+            }
+            Console.WriteLine("\nERROR: El código ingresado no existe. Intenta buscando con otro código, o escriba 'salir' para cancelar busqueda.");
+            Console.Write("• Código: ");
+        }
     }
 
 
@@ -53,19 +64,19 @@ public class Inventario
 
         if (inventario.Count == 0) // valida existencia de indices en lista
         {
-            Console.WriteLine("El inventario esta vacio");
+            Console.WriteLine("El inventario esta vacio!");
             return;
         }
 
         
         foreach (Producto item in inventario) // lista de productos
         {
-            Console.WriteLine($"----- Producto numero #{orden} -----");
+            Console.WriteLine($"\n----- Producto número #{orden} -----");
             item.MostrarInformacion();
             orden++;
         }
 
-        Console.WriteLine("Producto(s) enlistado(s) actualmente.");
+        Console.WriteLine("\n• Producto(s) enlistado(s) actualmente.");
     }
 };
 

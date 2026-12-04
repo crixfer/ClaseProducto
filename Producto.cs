@@ -16,14 +16,14 @@ namespace ClaseProducto
         public Producto(string nombre, string codigo, decimal precio, int cantidad)
         {
             // validacion en constructor
-            if (string.IsNullOrWhiteSpace(codigo))
-                throw new ArgumentException("Código obligatorio.");
-            
             if (string.IsNullOrWhiteSpace(nombre))
-                throw new ArgumentException("Nombre obligatorio");
+                throw new ArgumentException("Nombre obligatorio!");
+            
+            if (string.IsNullOrWhiteSpace(codigo))
+                throw new ArgumentException("Código obligatorio!");
 
             if (precio < 0 || cantidad < 0)
-                throw new ArgumentOutOfRangeException("Precio y cantidad deben ser mayor o igual a 0");
+                throw new ArgumentOutOfRangeException("Precio y cantidad deben ser mayor o igual a 0!");
             // fin validacion constructor
 
             Nombre = nombre;
@@ -46,14 +46,14 @@ namespace ClaseProducto
 
             if (!decimal.TryParse(Console.ReadLine(), out valor) || valor <= 0)
             {
-                Console.WriteLine("El valor agregado no es válido, asegúrese de evitar letras y símbolos!");
+                Console.WriteLine("\nERROR: El valor agregado no es válido, asegúrese de evitar letras y símbolos!");
             }
             else
             {
                 break;
             }
 
-            Console.Write("Precio del producto: ");
+            Console.Write("• Nuevo producto: ");
         }
 
         return valor;
@@ -69,14 +69,14 @@ namespace ClaseProducto
 
             if (!int.TryParse(Console.ReadLine(), out valor) || valor <= 0)
             {
-                Console.WriteLine("El valor agregado no es válido, asegúrese de evitar letras y símbolos!");
+                Console.WriteLine("\nERROR: El valor agregado no es válido, asegúrese de evitar letras y símbolos!");
             }
             else
             {
                 break;
             }
 
-            Console.Write("Cantidad del producto: ");
+            Console.Write("• Cantidad del producto: ");
         }
 
         return valor;
@@ -94,7 +94,7 @@ namespace ClaseProducto
         {
     
             if (nuevoPrecio <= 0)
-                throw new ArgumentOutOfRangeException(nameof(nuevoPrecio));
+                throw new ArgumentOutOfRangeException(nameof(nuevoPrecio), "El precio debe ser mayor a 0!");
 
             Precio = nuevoPrecio;
         }
@@ -104,7 +104,7 @@ namespace ClaseProducto
         {
     
             if (nuevaCantidad < 0)
-                throw new ArgumentOutOfRangeException(nameof(nuevaCantidad));
+                throw new ArgumentOutOfRangeException(nameof(nuevaCantidad), "La cantidad no debe ser un número negativo!");
 
             Cantidad = nuevaCantidad;
         }
@@ -113,7 +113,7 @@ namespace ClaseProducto
         public void AgregarExistencia(int cantidad)
         {
             if (cantidad <= 0)
-                throw new ArgumentOutOfRangeException(nameof(cantidad));
+                throw new ArgumentOutOfRangeException(nameof(cantidad), "La cantidad debe ser mayor a 0!");
             
             Cantidad = cantidad;
         }
@@ -128,12 +128,10 @@ namespace ClaseProducto
         // METODO MOSTRAR INFORMACION DEL PRODUCTO....................................................
         public void MostrarInformacion()
         {
-            Console.WriteLine($"Código producto:   P{Codigo}");
+            Console.WriteLine($"\nCódigo producto:   P{Codigo}");
             Console.WriteLine($"Nombre producto:   {Nombre}");
             Console.WriteLine($"Precio producto:   $RD{Precio:N2}");
             Console.WriteLine($"Cantidad producto: {Cantidad}");
-
-            Console.WriteLine($"\nTotal a pagar:   $RD{CalcularValorTotal():N2}\n\n");
         }
     }
 }
